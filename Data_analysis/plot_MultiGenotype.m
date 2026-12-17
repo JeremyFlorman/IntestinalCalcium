@@ -218,12 +218,7 @@ for q = 1:length(genotypes)
 
 
 
-    %% interval histogram
-    if pltHist
-        nexttile(histt, q)
-        plotIntervalHistogram(mtdata,wtdata,settings,0,labelXAxis,labelYAxis)
-        title(['\it' mtdata(1).genotype])
-    end
+
 
     %% coefficient of variation
     if pltCV
@@ -238,9 +233,16 @@ for q = 1:length(genotypes)
         plotEchos(mtdata,[],settings,labelXAxis,labelYAxis)
         
         title(['\it' mtdata(1).genotype])
-        daspect([1 1 1])
+        daspect([1 1 1]) 
     end
 
+        %% interval histogram
+    if pltHist
+        nexttile(histt, q)
+        plotIntervalHistogram(mtdata,wtdata,settings,0,labelXAxis,labelYAxis)
+        title(['\it' mtdata(1).genotype])
+        pbaspect([1 1 1])
+    end
 
     %% axial signal
     if pltAx

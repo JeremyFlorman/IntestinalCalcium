@@ -35,7 +35,7 @@ plotAnimalMean = 0;
 
 for i = 1:length(mtdata)
     mtint = mtdata(i).peakIntervals;
-    if length(mtint)>2
+    if length(mtint)>1
         switch intmethod
             case 1
                 [mtcurrInt,mtprevInt] = getCorrelation(mtint);
@@ -60,7 +60,7 @@ if plotcontrol ==1
 
     for i = 1:length(wtdata)
         wtint = wtdata(i).peakIntervals;
-        if length(wtint)>2
+        if length(wtint)>1
             switch intmethod
                 case 1
                     [wtcurrInt,wtprevInt] = getCorrelation(wtint);
@@ -90,6 +90,8 @@ if plotcontrol == 1
     stdmint = std(mtintervalMatrix,1,"all");
 elseif plotcontrol == 0
     avgint = median(mtintervalMatrix,"all");
+    avgprev = mean(mtintervalMatrix(:,1));
+    avgcurr = mean(mtintervalMatrix(:,2));
     stdint = std(mtintervalMatrix,1,"all");
 end
 
@@ -201,8 +203,8 @@ elseif plotcontrol == 0
 
         title('Inter-interval Correlation')
 
-        line(ax.XLim, [avgint avgint], 'LineStyle', ':','Color', 'k','LineWidth', 1)
-        line([avgint avgint], ax.YLim, 'LineStyle', ':', 'Color', 'k','LineWidth',1)
+        line(ax.XLim, [avgcurr avgcurr], 'LineStyle', ':','Color', 'k','LineWidth', 1)
+        line([avgprev avgprev], ax.YLim, 'LineStyle', ':', 'Color', 'k','LineWidth',1)
 
 
 

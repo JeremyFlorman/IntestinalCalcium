@@ -658,9 +658,18 @@ for i = 1:length(inputData)
 
     %% Int1 and Int9 signal
     if settings.interpolateInt1Int9 == 0
-        [int1Signal, int9Signal] = extractCellSignal(inputData(i).autoAxialSignal);
-        inputData(i).int1Signal = int1Signal;
-        inputData(i).int9Signal = int9Signal;
+        clipspikes =0; % TODO add to app
+        if clipspikes == 0
+            [int1Signal, int9Signal] = extractCellSignal(inputData(i).autoAxialSignal);
+            inputData(i).int1Signal = int1Signal;
+            inputData(i).int9Signal = int9Signal;
+        elseif clipspikes == 1
+            [clippedBulk,int1Signal, int9Signal] = clipSpikes(inputData(i), 150);
+            inputData(i).int1Signal = int1Signal;
+            inputData(i).int9Signal = int9Signal;
+            % inputData(i).bulkSignal = clippedBulk;
+            % figure; plot(inputData(i).bulkSignal, 'k:');hold on; plot(clippedBulk)
+        end
 
     elseif settings.interpolateInt1Int9 == 1
         if ~isempty(inputData(i).stimTimes) && ~isempty(inputData(i).peakLoc)

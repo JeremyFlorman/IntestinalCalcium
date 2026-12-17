@@ -216,9 +216,9 @@ classdef Intestinal_Calcium_app_exported < matlab.apps.AppBase
 
 
     properties (Access = private)
-        defaultTiffDir = 'Z:\Calcium Imaging\Intestinal_Calcium\DMP_Mutants';
-        defaultRemoteDir = 'Z:\Calcium Imaging\Intestinal_Calcium\DMP_Mutants';
-        defaultDataDir='Z:\Calcium Imaging\Intestinal_Calcium\DMP_Mutants';
+        defaultTiffDir = 'R:\People\Jeremy_Florman\OAS';
+        defaultRemoteDir = 'R:\People\Jeremy_Florman\OAS';
+        defaultDataDir='R:\People\Jeremy_Florman\OAS';
         defaultOutputDir = 'C:\Users\Jeremy\Dropbox\combinedData';
     end
 
